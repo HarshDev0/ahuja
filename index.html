@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ahuja Dental Clinic – Since 1951 | Gurgaon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  :root {
+    --white: #fafafa;
+    --off-white: #f2f2f0;
+    --light-grey: #e8e8e6;
+    --mid-grey: #b0b0ae;
+    --dark-grey: #4a4a48;
+    --charcoal: #2a2a28;
+    --black: #111110;
+    --accent: #1a1a18;
+    --glass: rgba(250,250,250,0.6);
+    --shadow: 0 2px 40px rgba(0,0,0,0.07);
+    --shadow-hover: 0 8px 60px rgba(0,0,0,0.13);
+    --radius: 2px;
+    --transition: 0.35s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--charcoal);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ─── NOISE TEXTURE OVERLAY ─── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.025'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* ─── SCROLLBAR ─── */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--off-white); }
+  ::-webkit-scrollbar-thumb { background: var(--mid-grey); border-radius: 2px; }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5vw;
+    height: 68px;
+    background: rgba(250,250,250,0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--light-grey);
+    transition: box-shadow var(--transition);
+  }
+  nav.scrolled { box-shadow: var(--shadow); }
+
+  .nav-brand {
+    display: flex; flex-direction: column; gap: 0;
+    text-decoration: none;
+  }
+  .nav-brand-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--black);
+    letter-spacing: 0.02em;
+    line-height: 1.1;
+  }
+  .nav-brand-year {
+    font-size: 0.65rem;
+    font-weight: 300;
+    color: var(--mid-grey);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex; align-items: center; gap: 2.5rem;
+    list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 400;
+    color: var(--dark-grey);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transition: color var(--transition);
+    position: relative;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute; bottom: -3px; left: 0; right: 100%;
+    height: 1px; background: var(--black);
+    transition: right var(--transition);
+  }
+  .nav-links a:hover { color: var(--black); }
+  .nav-links a:hover::after { right: 0; }
+
+  .nav-cta {
+    background: var(--black);
+    color: var(--white) !important;
+    padding: 0.5rem 1.2rem;
+    border-radius: var(--radius);
+    font-size: 0.78rem !important;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: background var(--transition), transform var(--transition) !important;
+  }
+  .nav-cta::after { display: none !important; }
+  .nav-cta:hover { background: var(--charcoal) !important; transform: translateY(-1px); }
+
+  /* ─── HAMBURGER ─── */
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 6px;
+    background: none; border: none;
+    z-index: 1100;
+  }
+  .hamburger span {
+    display: block;
+    width: 24px; height: 1.5px;
+    background: var(--black);
+    transition: all 0.35s ease;
+    transform-origin: center;
+  }
+  .hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+  .hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+  .mobile-menu {
+    display: none;
+    position: fixed; inset: 0;
+    background: var(--white);
+    z-index: 1050;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  .mobile-menu.open { opacity: 1; }
+  .mobile-menu a {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem;
+    font-weight: 300;
+    color: var(--black);
+    text-decoration: none;
+    letter-spacing: 0.02em;
+    transition: color var(--transition);
+  }
+  .mobile-menu a:hover { color: var(--mid-grey); }
+  .mobile-menu .mobile-cta {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: var(--black);
+    color: var(--white) !important;
+    padding: 0.85rem 2.5rem;
+    border-radius: var(--radius);
+    margin-top: 1rem;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    position: relative;
+    padding: 0 5vw;
+    overflow: hidden;
+    background: var(--white);
+  }
+  .hero-bg-line {
+    position: absolute;
+    top: 0; bottom: 0;
+    right: 35%;
+    width: 1px;
+    background: var(--light-grey);
+  }
+  .hero-year-watermark {
+    position: absolute;
+    right: 5vw; bottom: 8vh;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(6rem, 15vw, 14rem);
+    font-weight: 300;
+    color: var(--light-grey);
+    line-height: 1;
+    user-select: none;
+    letter-spacing: -0.02em;
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    max-width: 680px;
+    padding-top: 68px;
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    font-size: 0.72rem;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--mid-grey);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 28px; height: 1px;
+    background: var(--mid-grey);
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.8rem, 6vw, 5.5rem);
+    font-weight: 300;
+    line-height: 1.05;
+    color: var(--black);
+    letter-spacing: -0.01em;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.35s forwards;
+  }
+  .hero-title em { font-style: italic; font-weight: 300; }
+  .hero-tagline {
+    font-size: 1.05rem;
+    font-weight: 300;
+    color: var(--dark-grey);
+    max-width: 460px;
+    margin-bottom: 2.8rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.5s forwards;
+  }
+  .hero-actions {
+    display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.65s forwards;
+  }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    background: var(--black);
+    color: var(--white);
+    padding: 0.9rem 2rem;
+    border-radius: var(--radius);
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1.5px solid var(--black);
+    transition: all var(--transition);
+    cursor: pointer;
+  }
+  .btn-primary:hover { background: transparent; color: var(--black); transform: translateY(-2px); }
+  .btn-secondary {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    background: transparent;
+    color: var(--charcoal);
+    padding: 0.9rem 2rem;
+    border-radius: var(--radius);
+    font-size: 0.82rem;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1.5px solid var(--light-grey);
+    transition: all var(--transition);
+    cursor: pointer;
+  }
+  .btn-secondary:hover { border-color: var(--charcoal); transform: translateY(-2px); }
+  .hero-stats {
+    position: absolute;
+    right: 5vw; top: 50%;
+    transform: translateY(-50%);
+    display: flex; flex-direction: column; gap: 3rem;
+    z-index: 2;
+    opacity: 0;
+    animation: fadeLeft 0.8s 0.8s forwards;
+  }
+  .stat {
+    display: flex; flex-direction: column; gap: 0.2rem;
+    text-align: right;
+  }
+  .stat-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.8rem;
+    font-weight: 300;
+    color: var(--black);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.68rem;
+    font-weight: 400;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--mid-grey);
+  }
+
+  /* ─── SECTION BASICS ─── */
+  section { padding: 7rem 5vw; }
+  .section-label {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    font-size: 0.7rem;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--mid-grey);
+    margin-bottom: 1.2rem;
+  }
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 20px; height: 1px;
+    background: var(--mid-grey);
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 300;
+    color: var(--black);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+
+  /* ─── ABOUT ─── */
+  .about { background: var(--off-white); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+    margin-top: 3rem;
+  }
+  .about-text p {
+    font-size: 1rem;
+    font-weight: 300;
+    color: var(--dark-grey);
+    line-height: 1.85;
+    margin-bottom: 1.2rem;
+  }
+  .about-visual {
+    position: relative;
+  }
+  .about-card {
+    background: var(--glass);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--light-grey);
+    border-radius: 4px;
+    padding: 2.5rem;
+    position: relative;
+  }
+  .about-card-badge {
+    position: absolute;
+    top: -14px; left: 2rem;
+    background: var(--black);
+    color: var(--white);
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.9rem;
+    border-radius: 2px;
+  }
+  .about-pillars {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1.2rem;
+    margin-top: 1rem;
+  }
+  .about-pillar {
+    display: flex; align-items: flex-start; gap: 0.8rem;
+    padding: 1rem;
+    background: var(--white);
+    border-radius: 2px;
+    border: 1px solid var(--light-grey);
+    transition: box-shadow var(--transition), transform var(--transition);
+  }
+  .about-pillar:hover { box-shadow: var(--shadow); transform: translateY(-2px); }
+  .about-pillar i {
+    color: var(--charcoal);
+    font-size: 0.9rem;
+    margin-top: 3px;
+    flex-shrink: 0;
+  }
+  .about-pillar-text { font-size: 0.82rem; font-weight: 400; color: var(--dark-grey); line-height: 1.4; }
+  .about-pillar-title { font-weight: 500; color: var(--black); font-size: 0.85rem; }
+
+  /* ─── SERVICES ─── */
+  .services-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 3rem;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px;
+    background: var(--light-grey);
+    border: 1.5px solid var(--light-grey);
+  }
+  .service-card {
+    background: var(--white);
+    padding: 2rem 1.8rem;
+    display: flex; flex-direction: column; gap: 0.8rem;
+    transition: background var(--transition), transform var(--transition);
+    cursor: default;
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 100%;
+    height: 2px;
+    background: var(--black);
+    transition: right 0.4s ease;
+  }
+  .service-card:hover { background: var(--off-white); }
+  .service-card:hover::after { right: 0; }
+  .service-icon {
+    width: 36px; height: 36px;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid var(--light-grey);
+    border-radius: 2px;
+    color: var(--charcoal);
+    font-size: 0.9rem;
+    transition: background var(--transition), border-color var(--transition);
+  }
+  .service-card:hover .service-icon { background: var(--black); color: var(--white); border-color: var(--black); }
+  .service-name {
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--black);
+    line-height: 1.3;
+  }
+  .service-desc {
+    font-size: 0.78rem;
+    font-weight: 300;
+    color: var(--mid-grey);
+    line-height: 1.5;
+  }
+
+  /* ─── DOCTOR ─── */
+  .doctor { background: var(--black); }
+  .doctor .section-label { color: rgba(255,255,255,0.3); }
+  .doctor .section-label::before { background: rgba(255,255,255,0.2); }
+  .doctor .section-title { color: var(--white); }
+  .doctor-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 5rem;
+    align-items: center;
+    margin-top: 3rem;
+  }
+  .doctor-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 4px;
+    padding: 3rem;
+    text-align: center;
+  }
+  .doctor-avatar {
+    width: 100px; height: 100px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1.5rem;
+    font-size: 2.5rem;
+    color: rgba(255,255,255,0.4);
+  }
+  .doctor-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 400;
+    color: var(--white);
+    margin-bottom: 0.3rem;
+  }
+  .doctor-qual {
+    font-size: 0.78rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 0.2rem;
+  }
+  .doctor-exp {
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.35);
+    margin-bottom: 1.8rem;
+  }
+  .doctor-divider {
+    width: 30px; height: 1px;
+    background: rgba(255,255,255,0.15);
+    margin: 0 auto 1.8rem;
+  }
+  .doctor-traits {
+    display: flex; flex-direction: column; gap: 0.7rem;
+  }
+  .doctor-trait {
+    display: flex; align-items: center; gap: 0.7rem;
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.55);
+  }
+  .doctor-trait i { font-size: 0.7rem; color: rgba(255,255,255,0.3); }
+  .doctor-text p {
+    font-size: 1.05rem;
+    font-weight: 300;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.85;
+    margin-bottom: 1.5rem;
+  }
+  .doctor-text .highlight {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 300;
+    font-style: italic;
+    color: rgba(255,255,255,0.85);
+    line-height: 1.3;
+    margin-bottom: 2rem;
+    padding-left: 1.2rem;
+    border-left: 1px solid rgba(255,255,255,0.2);
+  }
+
+  /* ─── WHY CHOOSE US ─── */
+  .why { background: var(--off-white); }
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--light-grey);
+    border: 1px solid var(--light-grey);
+    margin-top: 3rem;
+  }
+  .why-item {
+    background: var(--off-white);
+    padding: 2.5rem 2rem;
+    display: flex; flex-direction: column; gap: 0.7rem;
+    transition: background var(--transition);
+  }
+  .why-item:hover { background: var(--white); }
+  .why-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: var(--light-grey);
+    line-height: 1;
+  }
+  .why-icon { color: var(--charcoal); font-size: 1rem; margin-bottom: 0.3rem; }
+  .why-title { font-size: 0.95rem; font-weight: 500; color: var(--black); }
+  .why-desc { font-size: 0.82rem; font-weight: 300; color: var(--dark-grey); line-height: 1.6; }
+
+  /* ─── TESTIMONIALS ─── */
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+  .testimonial-card {
+    background: var(--white);
+    border: 1px solid var(--light-grey);
+    border-radius: 4px;
+    padding: 2rem;
+    display: flex; flex-direction: column; gap: 1rem;
+    transition: box-shadow var(--transition), transform var(--transition);
+  }
+  .testimonial-card:hover { box-shadow: var(--shadow-hover); transform: translateY(-3px); }
+  .testimonial-stars {
+    display: flex; gap: 3px;
+    color: var(--charcoal);
+    font-size: 0.7rem;
+  }
+  .testimonial-text {
+    font-size: 0.9rem;
+    font-weight: 300;
+    color: var(--dark-grey);
+    line-height: 1.75;
+    font-style: italic;
+  }
+  .testimonial-text::before { content: '\201C'; }
+  .testimonial-text::after { content: '\201D'; }
+  .testimonial-meta { display: flex; align-items: center; gap: 0.7rem; margin-top: auto; }
+  .testimonial-avatar {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: var(--light-grey);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.85rem;
+    color: var(--dark-grey);
+    font-weight: 500;
+    flex-shrink: 0;
+  }
+  .testimonial-name { font-size: 0.82rem; font-weight: 500; color: var(--black); }
+  .testimonial-detail { font-size: 0.73rem; color: var(--mid-grey); }
+
+  /* ─── CONTACT ─── */
+  .contact { background: var(--charcoal); }
+  .contact .section-label { color: rgba(255,255,255,0.3); }
+  .contact .section-label::before { background: rgba(255,255,255,0.2); }
+  .contact .section-title { color: var(--white); }
+  .contact-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 5rem;
+    margin-top: 3rem;
+  }
+  .contact-info { display: flex; flex-direction: column; gap: 2rem; }
+  .contact-item {
+    display: flex; align-items: flex-start; gap: 1rem;
+  }
+  .contact-item-icon {
+    width: 38px; height: 38px;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 2px;
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(255,255,255,0.5);
+    font-size: 0.85rem;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .contact-item-title {
+    font-size: 0.68rem;
+    font-weight: 400;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+    margin-bottom: 0.3rem;
+  }
+  .contact-item-value {
+    font-size: 0.95rem;
+    font-weight: 300;
+    color: rgba(255,255,255,0.85);
+    line-height: 1.5;
+  }
+  .contact-item-value a {
+    color: inherit; text-decoration: none;
+    transition: color var(--transition);
+  }
+  .contact-item-value a:hover { color: var(--white); }
+  .hours-table { display: flex; flex-direction: column; gap: 0.4rem; }
+  .hours-row {
+    display: flex; justify-content: space-between;
+    font-size: 0.82rem;
+    font-weight: 300;
+    color: rgba(255,255,255,0.6);
+    padding: 0.3rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .hours-row:last-child { border-bottom: none; }
+  .contact-cta-box {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 4px;
+    padding: 2.5rem;
+    display: flex; flex-direction: column; gap: 1.5rem;
+  }
+  .contact-cta-box h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 300;
+    color: var(--white);
+    line-height: 1.2;
+  }
+  .contact-cta-box p {
+    font-size: 0.88rem;
+    font-weight: 300;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.7;
+  }
+  .contact-cta-buttons { display: flex; flex-direction: column; gap: 0.8rem; }
+  .btn-white {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
+    background: var(--white);
+    color: var(--black);
+    padding: 0.9rem 1.5rem;
+    border-radius: var(--radius);
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1.5px solid var(--white);
+    transition: all var(--transition);
+  }
+  .btn-white:hover { background: transparent; color: var(--white); transform: translateY(-2px); }
+  .btn-outline-white {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
+    background: transparent;
+    color: rgba(255,255,255,0.7);
+    padding: 0.9rem 1.5rem;
+    border-radius: var(--radius);
+    font-size: 0.82rem;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1.5px solid rgba(255,255,255,0.15);
+    transition: all var(--transition);
+  }
+  .btn-outline-white:hover { border-color: rgba(255,255,255,0.5); color: var(--white); transform: translateY(-2px); }
+  .map-container {
+    border-radius: 4px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.1);
+    margin-top: 1rem;
+    height: 200px;
+  }
+  .map-container iframe { width: 100%; height: 100%; border: none; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--black);
+    padding: 2.5rem 5vw;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 1rem;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+  .footer-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.95rem;
+    color: rgba(255,255,255,0.5);
+    font-weight: 300;
+  }
+  .footer-copy {
+    font-size: 0.72rem;
+    color: rgba(255,255,255,0.25);
+    letter-spacing: 0.05em;
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeLeft {
+    from { opacity: 0; transform: translateX(20px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+  .reveal-delay-5 { transition-delay: 0.5s; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .hero-stats { display: none; }
+    .hero-bg-line { display: none; }
+    .about-grid,
+    .doctor-grid,
+    .contact-layout { grid-template-columns: 1fr; gap: 3rem; }
+    .services-grid { grid-template-columns: 1fr 1fr; }
+    .why-grid { grid-template-columns: 1fr 1fr; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .hero-year-watermark { font-size: 8rem; right: 2vw; bottom: 2vh; }
+  }
+  @media (max-width: 600px) {
+    section { padding: 5rem 5vw; }
+    .services-grid { grid-template-columns: 1fr; }
+    .why-grid { grid-template-columns: 1fr; }
+    .about-pillars { grid-template-columns: 1fr; }
+    .hero-title { font-size: 2.5rem; }
+    .hero-year-watermark { font-size: 5rem; }
+    footer { flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── MOBILE MENU ─── -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="closeMobile()">About</a>
+  <a href="#services" onclick="closeMobile()">Services</a>
+  <a href="#doctor" onclick="closeMobile()">Doctor</a>
+  <a href="#why" onclick="closeMobile()">Why Us</a>
+  <a href="#contact" onclick="closeMobile()">Contact</a>
+  <a href="tel:+919654768585" class="mobile-cta" onclick="closeMobile()">
+    <i class="fa fa-phone"></i> &nbsp;Call Now
+  </a>
+</div>
+
+<!-- ─── NAV ─── -->
+<nav id="navbar">
+  <a class="nav-brand" href="#">
+    <span class="nav-brand-name">Ahuja Dental</span>
+    <span class="nav-brand-year">Since 1951</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#doctor">Doctor</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="tel:+919654768585" class="nav-cta"><i class="fa fa-phone"></i> &nbsp;Call Now</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menu" onclick="toggleMobile()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ─── HERO ─── -->
+<section class="hero" id="hero">
+  <div class="hero-bg-line"></div>
+  <div class="hero-year-watermark">1951</div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Gurgaon's Trusted Dental Clinic</div>
+    <h1 class="hero-title">
+      Gentle, Reliable<br><em>Dental Care</em>
+    </h1>
+    <p class="hero-tagline">Serving families across Gurgaon for over 70 years. Modern treatments, a patient-first approach, and the warmth of a trusted neighbourhood clinic.</p>
+    <div class="hero-actions">
+      <a href="tel:+919654768585" class="btn-primary">
+        <i class="fa fa-phone-alt"></i> Book Appointment
+      </a>
+      <a href="#about" class="btn-secondary">
+        <i class="fa fa-arrow-down"></i> Learn More
+      </a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-number">70+</div>
+      <div class="stat-label">Years of Trust</div>
+    </div>
+    <div class="stat">
+      <div class="stat-number">15+</div>
+      <div class="stat-label">Years Experience</div>
+    </div>
+    <div class="stat">
+      <div class="stat-number">9</div>
+      <div class="stat-label">Specialities</div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── ABOUT ─── -->
+<section class="about" id="about">
+  <div class="reveal">
+    <div class="section-label">Our Story</div>
+    <h2 class="section-title">A Legacy of<br>Patient-First Care</h2>
+  </div>
+  <div class="about-grid">
+    <div class="about-text reveal reveal-delay-1">
+      <p>Ahuja Dental Clinic is one of Gurgaon's oldest and most trusted dental practices, serving patients since 1951. Established with a simple mission — to provide safe, effective, and comfortable dental care — the clinic has remained a constant in the community for over seven decades.</p>
+      <p>Generations of families have returned to us, and continue to do so, because they know they will be treated with honesty, skill, and genuine care. Today, under Dr. Nipun Ahuja, the clinic combines the warmth of a family practice with modern clinical standards.</p>
+      <a href="#contact" class="btn-primary" style="display:inline-flex; margin-top:0.5rem;">
+        Visit the Clinic <i class="fa fa-arrow-right" style="margin-left:0.5rem;font-size:0.75rem;"></i>
+      </a>
+    </div>
+    <div class="about-visual reveal reveal-delay-2">
+      <div class="about-card">
+        <div class="about-card-badge">Why Patients Choose Us</div>
+        <div style="height:0.8rem;"></div>
+        <div class="about-pillars">
+          <div class="about-pillar">
+            <i class="fa fa-shield-halved"></i>
+            <div>
+              <div class="about-pillar-title">Sterile & Safe</div>
+              <div class="about-pillar-text">Hygienic, sterilized environment at all times</div>
+            </div>
+          </div>
+          <div class="about-pillar">
+            <i class="fa fa-hand-holding-heart"></i>
+            <div>
+              <div class="about-pillar-title">Painless Care</div>
+              <div class="about-pillar-text">Gentle, modern techniques to minimize discomfort</div>
+            </div>
+          </div>
+          <div class="about-pillar">
+            <i class="fa fa-indian-rupee-sign"></i>
+            <div>
+              <div class="about-pillar-title">Transparent Pricing</div>
+              <div class="about-pillar-text">Affordable, no-surprise billing always</div>
+            </div>
+          </div>
+          <div class="about-pillar">
+            <i class="fa fa-users"></i>
+            <div>
+              <div class="about-pillar-title">Family Trusted</div>
+              <div class="about-pillar-text">Trusted by multiple generations of families</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SERVICES ─── -->
+<section id="services">
+  <div class="services-header">
+    <div class="reveal">
+      <div class="section-label">What We Offer</div>
+      <h2 class="section-title">Comprehensive<br>Dental Services</h2>
+    </div>
+    <a href="tel:+919654768585" class="btn-primary reveal reveal-delay-1">
+      <i class="fa fa-calendar-check"></i> Book a Consultation
+    </a>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-icon"><i class="fa fa-tooth"></i></div>
+      <div class="service-name">General Dental Checkup</div>
+      <div class="service-desc">Routine examinations, X-rays, and preventive care to keep your teeth healthy.</div>
+    </div>
+    <div class="service-card reveal reveal-delay-1">
+      <div class="service-icon"><i class="fa fa-fill-drip"></i></div>
+      <div class="service-name">Tooth Filling</div>
+      <div class="service-desc">Composite and amalgam fillings to restore decayed or damaged teeth.</div>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <div class="service-icon"><i class="fa fa-scissors"></i></div>
+      <div class="service-name">Tooth Extraction</div>
+      <div class="service-desc">Safe, painless extractions with post-procedure care guidance.</div>
+    </div>
+    <div class="service-card reveal reveal-delay-1">
+      <div class="service-icon"><i class="fa fa-syringe"></i></div>
+      <div class="service-name">Root Canal Treatment</div>
+      <div class="service-desc">Modern RCT techniques to save your natural tooth with minimal discomfort.</div>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <div class="service-icon"><i class="fa fa-circle-dot"></i></div>
+      <div class="service-name">Dental Implants</div>
+      <div class="service-desc">Permanent, natural-looking tooth replacement for a confident smile.</div>
+    </div>
+    <div class="service-card reveal reveal-delay-3">
+      <div class="service-icon"><i class="fa fa-star"></i></div>
+      <div class="service-name">Teeth Whitening</div>
+      <div class="service-desc">Professional whitening treatments for a brighter, radiant smile.</div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon"><i class="fa fa-face-smile"></i></div>
+      <div class="service-name">Smile Designing</div>
+      <div class="service-desc">Custom cosmetic plans to reshape, align, and transform your smile.</div>
+    </div>
+    <div class="service-card reveal reveal-delay-1">
+      <div class="service-icon"><i class="fa fa-person-cane"></i></div>
+      <div class="service-name">Dentures</div>
+      <div class="service-desc">Full and partial dentures crafted for comfort, fit, and function.</div>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <div class="service-icon"><i class="fa fa-child"></i></div>
+      <div class="service-name">Pediatric & Orthodontics</div>
+      <div class="service-desc">Gentle dental care for children, plus braces and alignment treatments.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── DOCTOR ─── -->
+<section class="doctor" id="doctor">
+  <div class="reveal">
+    <div class="section-label">Your Dentist</div>
+    <h2 class="section-title">Meet Dr. Nipun Ahuja</h2>
+  </div>
+  <div class="doctor-grid">
+    <div class="doctor-card reveal reveal-delay-1">
+      <div class="doctor-avatar"><i class="fa fa-user-doctor"></i></div>
+      <div class="doctor-name">Dr. Nipun Ahuja</div>
+      <div class="doctor-qual">BDS</div>
+      <div class="doctor-exp">15+ Years of Clinical Experience</div>
+      <div class="doctor-divider"></div>
+      <div class="doctor-traits">
+        <div class="doctor-trait"><i class="fa fa-check"></i> Painless Treatment Specialist</div>
+        <div class="doctor-trait"><i class="fa fa-check"></i> Calm, Patient-Friendly Approach</div>
+        <div class="doctor-trait"><i class="fa fa-check"></i> Clear Communication</div>
+        <div class="doctor-trait"><i class="fa fa-check"></i> Long-term Dental Health Focus</div>
+      </div>
+    </div>
+    <div class="doctor-text reveal reveal-delay-2">
+      <div class="highlight">"Dentistry is not just about fixing teeth — it's about building trust with every patient."</div>
+      <p>Dr. Nipun Ahuja brings over 15 years of clinical expertise to Ahuja Dental Clinic, continuing a family legacy that began in 1951. He is known for his calm, reassuring presence that puts even the most anxious patients at ease.</p>
+      <p>Dr. Ahuja is committed to clear, honest communication — ensuring every patient fully understands their treatment options before proceeding. His focus is always on long-term dental health, painless procedures, and outcomes that last.</p>
+      <a href="tel:+919654768585" class="btn-white" style="margin-top:1.5rem; display:inline-flex;">
+        <i class="fa fa-phone"></i> &nbsp; Speak to the Doctor
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── WHY CHOOSE US ─── -->
+<section class="why" id="why">
+  <div class="reveal">
+    <div class="section-label">Our Promise</div>
+    <h2 class="section-title">Why Families Trust<br>Ahuja Dental</h2>
+  </div>
+  <div class="why-grid">
+    <div class="why-item reveal">
+      <div class="why-number">01</div>
+      <div class="why-icon"><i class="fa fa-building-columns"></i></div>
+      <div class="why-title">Established in 1951</div>
+      <div class="why-desc">Over 70 years of continuous service and trust in the Gurgaon community.</div>
+    </div>
+    <div class="why-item reveal reveal-delay-1">
+      <div class="why-number">02</div>
+      <div class="why-icon"><i class="fa fa-user-doctor"></i></div>
+      <div class="why-title">Experienced Dentist</div>
+      <div class="why-desc">Dr. Nipun Ahuja brings 15+ years of skilled, patient-centred clinical practice.</div>
+    </div>
+    <div class="why-item reveal reveal-delay-2">
+      <div class="why-number">03</div>
+      <div class="why-icon"><i class="fa fa-indian-rupee-sign"></i></div>
+      <div class="why-title">Affordable & Transparent</div>
+      <div class="why-desc">Fair, competitive pricing with no hidden charges — ever.</div>
+    </div>
+    <div class="why-item reveal reveal-delay-1">
+      <div class="why-number">04</div>
+      <div class="why-icon"><i class="fa fa-hand-holding-heart"></i></div>
+      <div class="why-title">Painless Treatments</div>
+      <div class="why-desc">Modern anaesthesia and gentle techniques ensure a comfortable experience.</div>
+    </div>
+    <div class="why-item reveal reveal-delay-2">
+      <div class="why-number">05</div>
+      <div class="why-icon"><i class="fa fa-shield-halved"></i></div>
+      <div class="why-title">Hygienic Environment</div>
+      <div class="why-desc">Strict sterilization protocols and a clean, safe clinical environment.</div>
+    </div>
+    <div class="why-item reveal reveal-delay-3">
+      <div class="why-number">06</div>
+      <div class="why-icon"><i class="fa fa-users"></i></div>
+      <div class="why-title">Generations of Families</div>
+      <div class="why-desc">Grandparents, parents, and children — all continue to return to us.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── TESTIMONIALS ─── -->
+<section id="testimonials">
+  <div class="reveal">
+    <div class="section-label">Patient Stories</div>
+    <h2 class="section-title">What Our Patients Say</h2>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card reveal reveal-delay-1">
+      <div class="testimonial-stars">
+        <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i>
+      </div>
+      <div class="testimonial-text">Dr. Ahuja is extremely patient and gentle. I had a root canal done here and was surprised at how painless it was. The clinic is clean and staff are warm and professional.</div>
+      <div class="testimonial-meta">
+        <div class="testimonial-avatar">R</div>
+        <div>
+          <div class="testimonial-name">Rahul M.</div>
+          <div class="testimonial-detail">Patient since 2018 · Gurgaon</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal reveal-delay-2">
+      <div class="testimonial-stars">
+        <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i>
+      </div>
+      <div class="testimonial-text">My entire family has been coming to Ahuja Dental for years. Dr. Nipun explains every procedure clearly and makes children comfortable. Truly a family dentist in every sense.</div>
+      <div class="testimonial-meta">
+        <div class="testimonial-avatar">P</div>
+        <div>
+          <div class="testimonial-name">Priya S.</div>
+          <div class="testimonial-detail">Patient since 2015 · Sadar Bazar</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal reveal-delay-3">
+      <div class="testimonial-stars">
+        <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i>
+      </div>
+      <div class="testimonial-text">Very trustworthy clinic. Pricing is honest, no unnecessary procedures are suggested. I got my implants done here and the result is excellent. Highly recommended.</div>
+      <div class="testimonial-meta">
+        <div class="testimonial-avatar">A</div>
+        <div>
+          <div class="testimonial-name">Anil K.</div>
+          <div class="testimonial-detail">Patient since 2020 · Gurgaon</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CONTACT ─── -->
+<section class="contact" id="contact">
+  <div class="reveal">
+    <div class="section-label">Find Us</div>
+    <h2 class="section-title">Visit Ahuja Dental</h2>
+  </div>
+  <div class="contact-layout">
+    <div class="contact-info">
+      <div class="contact-item reveal reveal-delay-1">
+        <div class="contact-item-icon"><i class="fa fa-location-dot"></i></div>
+        <div>
+          <div class="contact-item-title">Address</div>
+          <div class="contact-item-value">Opposite Head Post Office,<br>Sadar Bazar, Roshan Pura,<br>Gurugram, Haryana 122001</div>
+        </div>
+      </div>
+      <div class="contact-item reveal reveal-delay-2">
+        <div class="contact-item-icon"><i class="fa fa-phone"></i></div>
+        <div>
+          <div class="contact-item-title">Phone / Appointment</div>
+          <div class="contact-item-value">
+            <a href="tel:+919654768585">+91 96547 68585</a><br>
+            <span style="font-size:0.78rem;color:rgba(255,255,255,0.35);">Call or walk in directly</span>
+          </div>
+        </div>
+      </div>
+      <div class="contact-item reveal reveal-delay-3">
+        <div class="contact-item-icon"><i class="fa fa-clock"></i></div>
+        <div>
+          <div class="contact-item-title">Working Hours</div>
+          <div class="contact-item-value">
+            <div class="hours-table">
+              <div class="hours-row"><span>Mon – Fri</span><span>10:00 AM – 8:00 PM</span></div>
+              <div class="hours-row"><span>Saturday</span><span>11:00 AM – 8:00 PM</span></div>
+              <div class="hours-row"><span>Sunday</span><span>11:00 AM – 1:00 PM</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="map-container reveal reveal-delay-4">
+        <iframe
+          src="https://www.google.com/maps?q=Ahuja+Dental+Clinic,+Opposite+Head+Post+Office,+Sadar+Bazar,+Roshan+Pura,+Gurugram,+Haryana+122001&output=embed"
+          allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </div>
+    <div class="contact-cta-box reveal reveal-delay-2">
+      <h3>Ready to Book<br>Your Appointment?</h3>
+      <p>Call us directly or simply walk into the clinic during working hours. No lengthy forms, no waiting lists — just quality dental care when you need it.</p>
+      <div class="contact-cta-buttons">
+        <a href="tel:+919654768585" class="btn-white">
+          <i class="fa fa-phone"></i> Call +91 96547 68585
+        </a>
+        <a href="https://maps.google.com/?q=Opposite+Head+Post+Office,+Sadar+Bazar,+Roshan+Pura,+Gurugram" target="_blank" class="btn-outline-white">
+          <i class="fa fa-location-dot"></i> Get Directions
+        </a>
+        <a href="https://wa.me/919654768585" target="_blank" class="btn-outline-white">
+          <i class="fa-brands fa-whatsapp"></i> WhatsApp Us
+        </a>
+      </div>
+      <div style="border-top:1px solid rgba(255,255,255,0.08); padding-top:1.5rem; margin-top:0.5rem;">
+        <p style="font-size:0.78rem; color:rgba(255,255,255,0.3); line-height:1.7;">Walk-ins welcome during all working hours. For specific procedures or to confirm availability, a quick call is recommended.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="footer-brand">Ahuja Dental Clinic &nbsp;·&nbsp; Since 1951</div>
+  <div class="footer-copy">Sadar Bazar, Gurugram &nbsp;·&nbsp; +91 96547 68585 &nbsp;·&nbsp; © 2024</div>
+</footer>
+
+<script>
+  // ─── NAV SCROLL ───
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 30);
+  });
+
+  // ─── HAMBURGER ───
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  function toggleMobile() {
+    const open = hamburger.classList.toggle('open');
+    mobileMenu.style.display = open ? 'flex' : 'none';
+    setTimeout(() => { if (open) mobileMenu.classList.add('open'); }, 10);
+    if (!open) mobileMenu.classList.remove('open');
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+  function closeMobile() {
+    hamburger.classList.remove('open');
+    mobileMenu.classList.remove('open');
+    setTimeout(() => { mobileMenu.style.display = 'none'; }, 300);
+    document.body.style.overflow = '';
+  }
+
+  // ─── SCROLL REVEAL ───
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
